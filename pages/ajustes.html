@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ajustes · Profº Arlindo</title>
+  <meta name="description" content="Sistema pessoal de contatos e aniversários do Profº Arlindo Calandrini">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../assets/img/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/img/icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Profº Arlindo">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <script type="module" src="../js/pages/ajustes.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="app">
+    <div id="topbar"></div>
+    <main class="main" id="conteudo" tabindex="-1">
+      <div class="page-title"><h1>Ajustes</h1></div>
+      <div class="grid-settings" style="margin-top:-10px">
+        <div class="stack">
+          <section class="panel" aria-labelledby="t-msg">
+            <h2 class="h2" id="t-msg">Mensagem de aniversário</h2>
+            <div class="stack-sm"><span class="field__label">Comece por um modelo</span><div class="row" id="modelos" style="gap:8px"></div></div>
+            <div class="field">
+              <label for="mensagem">Escreva do seu jeito</label>
+              <textarea class="textarea" id="mensagem" rows="9"></textarea>
+              <div class="row" style="gap:8px"><span class="muted small">Colocar onde está o cursor:</span>
+                <button class="chip-btn" type="button" data-inserir="nome"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Nome da pessoa</button>
+                <button class="chip-btn" type="button" data-inserir="idade"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Idade</button></div>
+              <p class="notice" id="aviso-sem-nome" hidden>A mensagem está sem o nome da pessoa. Toque em "Nome da pessoa" para colocar.</p>
+            </div>
+            <div class="stack-sm"><span class="field__label">Como chega para <span id="previa-nome"></span></span>
+              <div class="bubble" id="previa" aria-live="polite"></div>
+              <span class="muted small">Vale para todo mundo. Para mudar só a de uma pessoa, use a tela Aniversários.</span></div>
+          </section>
+          <section class="panel" aria-labelledby="t-loc">
+            <h2 class="h2" id="t-loc">Localidades do interior</h2>
+            <ul class="clean chips" id="localidades"></ul>
+            <form class="row" id="form-localidade" style="align-items:flex-end"><div class="field" style="flex:1"><label for="nova-localidade">Nova localidade</label><input class="input" id="nova-localidade" type="text" maxlength="60"></div><button class="btn btn--line" type="submit" style="min-height:52px">Adicionar</button></form>
+          </section>
+          <section class="panel" aria-labelledby="t-meta">
+            <h2 class="h2" id="t-meta">Meta</h2>
+            <div class="field"><label for="meta">Quantas pessoas o senhor quer alcançar?</label><input class="input input--big" id="meta" type="number" min="1" step="1" inputmode="numeric"></div>
+          </section>
+        </div>
+        <div class="stack">
+          <section class="panel" aria-labelledby="t-aviso">
+            <h2 class="h2" id="t-aviso">Aviso no celular</h2>
+            <label class="check check--between"><span class="strong">Avisar quando tiver aniversário</span><input type="checkbox" id="aviso-ativo"></label>
+            <div class="field"><label for="hora-aviso">Que horas?</label><input class="input" id="hora-aviso" type="time"></div>
+            <div class="panel panel--sky" style="padding:18px;gap:10px">
+              <span class="small strong">Chega um aviso para cada aniversariante</span>
+              <div class="notif"><div class="notif__body"><span class="notif__icon"><img src="../assets/img/icons/icon-192.png" alt="" width="42" height="42" style="border-radius:12px"></span><div style="flex:1;min-width:0"><div class="section-head"><strong>Aniversário de Rosângela</strong><span class="muted small" id="hora-previa"></span></div><div class="small">Faz 52 anos hoje. A mensagem já está pronta.</div></div></div><div class="notif__actions"><span>Mandar parabéns</span><span>Depois</span></div></div>
+              <a class="link-strong" href="aviso.html" style="color:var(--ink)">Ver o caminho até o WhatsApp</a>
+            </div>
+            <button class="btn btn--line" type="button" id="testar-aviso"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15zM10 21h4"/></svg>Testar aviso agora</button>
+            <p class="small" id="teste-resultado" role="status" hidden></p>
+          </section>
+          <section class="panel" aria-labelledby="t-inst">
+            <h2 class="h2" id="t-inst">Instalar no celular</h2>
+            <div class="stack-sm"><strong>Android</strong><ol class="steps"><li>Abra o sistema no Chrome</li><li>Toque nos três pontinhos e em Instalar app</li><li>Abra pelo ícone e permita as notificações</li></ol></div>
+            <div class="stack-sm"><strong>iPhone (iOS 16.4 ou mais novo)</strong><ol class="steps"><li>Abra o sistema no Safari</li><li>Toque em Compartilhar e em Adicionar à Tela de Início</li><li>Abra pelo ícone e permita as notificações</li></ol></div>
+          </section>
+          <section class="panel" aria-labelledby="t-demo">
+            <h2 class="h2" id="t-demo">Protótipo</h2>
+            <p class="small">Os dados aqui são fictícios e ficam só neste navegador.</p>
+            <div><button class="btn btn--line btn--sm" type="button" id="restaurar">Voltar aos dados de exemplo</button></div>
+          </section>
+        </div>
+      </div>
+      <div><button class="btn btn--lg full-mobile" type="button" id="salvar">Salvar ajustes</button></div>
+    </main>
+    <div id="bottom-nav"></div>
+  </div>
+</body>
+</html>

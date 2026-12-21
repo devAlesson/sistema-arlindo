@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Do aviso ao WhatsApp · Profº Arlindo</title>
+  <meta name="description" content="Sistema pessoal de contatos e aniversários do Profº Arlindo Calandrini">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../assets/img/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/img/icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Profº Arlindo">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <script type="module" src="../js/pages/aviso.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="app">
+    <div id="topbar"></div>
+    <main class="main" id="conteudo" tabindex="-1">
+      <div class="page-title"><h1>Do aviso ao WhatsApp</h1><p>Um toque e a mensagem já está lá, no nome certo.</p></div>
+      <ol class="clean passos">
+        <li class="passo"><span class="passo__n">1</span><div class="stack-sm"><h2 class="h2">No horário escolhido, chega o aviso</h2>
+          <div class="panel panel--sky" style="padding:16px;gap:10px;max-width:460px">
+            <div class="notif"><div class="notif__body"><span class="notif__icon"><img src="../assets/img/icons/icon-192.png" alt="" width="42" height="42" style="border-radius:12px"></span><div><strong>Aniversário de Rosângela</strong><div class="small">Faz 52 anos hoje. A mensagem já está pronta.</div></div></div><div class="notif__actions"><span style="background:var(--yel)">Mandar parabéns</span><span>Depois</span></div></div>
+            <div class="notif"><div class="notif__body"><span class="notif__icon"><img src="../assets/img/icons/icon-192.png" alt="" width="42" height="42" style="border-radius:12px"></span><div><strong>Aniversário de Edinaldo</strong><div class="small">Faz 38 anos hoje. A mensagem já está pronta.</div></div></div><div class="notif__actions"><span>Mandar parabéns</span><span>Depois</span></div></div>
+          </div></div></li>
+        <li class="passo"><span class="passo__n">2</span><div class="stack-sm"><h2 class="h2">Ele toca em Mandar parabéns</h2><p>O WhatsApp abre direto na conversa da pessoa, com o nome dela já na mensagem.</p></div></li>
+        <li class="passo"><span class="passo__n">3</span><div class="stack-sm"><h2 class="h2">Só falta apertar enviar</h2><p>O sistema nunca envia sozinho. Assim o número dele não corre risco de bloqueio.</p></div></li>
+      </ol>
+      <section class="panel" style="max-width:640px">
+        <h2 class="h2">Testar agora</h2>
+        <p>Mostra neste aparelho um aviso para cada aniversariante de hoje.</p>
+        <p class="small muted">No iPhone o aviso não mostra o botão: ele toca no próprio aviso e o caminho é o mesmo.</p>
+        <div><button class="btn" type="button" id="testar-aviso"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15zM10 21h4"/></svg>Testar aviso</button></div>
+        <p class="small" id="teste-resultado" role="status" hidden></p>
+      </section>
+    </main>
+    <div id="bottom-nav"></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,138 @@
+/* ==========================================================
+   pages.css — estilos que só uma ou duas telas usam.
+   ========================================================== */
+.skip { position: absolute; left: -999px; top: 8px; z-index: 200; background: var(--ink); color: var(--white); padding: 10px 16px; border-radius: var(--r-pill); }
+.skip:focus { left: 8px; }
+.bottom-nav .is-active { color: var(--ink); font-weight: 800; }
+
+/* ---------- Login ---------- */
+.login {
+  min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center; gap: 72px; padding: 48px 88px;
+}
+.login__logo { width: 100%; max-width: 820px; height: auto; justify-self: center; }
+.login__form { width: 100%; max-width: 420px; justify-self: center; display: flex; flex-direction: column; gap: 20px; }
+.login__title { font-family: var(--font-display); font-weight: 900; font-size: 44px; line-height: 1; letter-spacing: -.035em; }
+.demo-box { display: flex; flex-direction: column; gap: 8px; background: var(--soft); border-radius: var(--r-md); padding: 18px; margin-top: 8px; }
+
+/* ---------- Topo com número gigante ---------- */
+.hero { position: relative; align-items: end; }
+.hero > * { position: relative; }
+.hero .hero__brush { position: absolute; z-index: 0; left: -9%; top: 48px; width: 74%; min-width: 430px; height: 400px; pointer-events: none; }
+.hero__hello { font-size: 20px; font-weight: 600; }
+.hero__hello span { display: block; font-weight: 400; font-size: 17px; color: var(--mut); }
+.hero__num { display: block; font-family: var(--font-display); font-weight: 900; font-size: 270px; line-height: .98; letter-spacing: -.045em; margin-left: -.04em; }
+.hero__label { display: block; font-family: var(--font-display); font-weight: 800; font-size: 30px; letter-spacing: -.02em; line-height: 1.1; }
+.hero__extra { margin-top: 12px; display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.hero--person { align-items: center; }
+.hero--person .hero__brush { top: -30px; height: 290px; width: 80%; }
+.person-name { font-family: var(--font-display); font-weight: 900; font-size: 104px; line-height: .92; letter-spacing: -.05em; }
+.avatar--xl { width: 120px; height: 120px; font-size: 36px; }
+.back { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; margin-bottom: -28px; }
+.keep-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px; }
+.sent { display: inline-flex; align-items: center; gap: 5px; margin-top: 3px; font-weight: 700; font-size: 15px; }
+
+/* ---------- Contatos ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+.filters > .field { flex: 1 1 170px; }
+.filters__search { flex: 3 1 300px !important; }
+.cell-person { display: flex; align-items: center; gap: 13px; color: var(--ink); text-decoration: none; font-weight: 400; }
+.cell-person > span:last-child { display: flex; flex-direction: column; }
+.num-md { font-family: var(--font-display); font-weight: 900; font-size: 28px; letter-spacing: -.03em; }
+.tag-yel { display: inline-block; background: var(--yel); border-radius: var(--r-pill); padding: 3px 12px; font-weight: 700; }
+
+/* ---------- Ficha ---------- */
+.dados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+.dado { padding: 15px 0; border-top: 1px solid var(--line); }
+.dado dt { color: var(--mut); font-size: 15px; }
+.dado dd { margin-top: 2px; font-weight: 700; font-size: 19px; overflow-wrap: anywhere; }
+
+/* ---------- Cadastro ---------- */
+fieldset.panel { border: 0; margin: 0; min-width: 0; }
+fieldset.panel > legend { float: left; width: 100%; padding: 0; margin-bottom: 20px; }
+fieldset.panel > legend + * { clear: both; }
+.side-sticky { position: sticky; top: 20px; }
+.foto-previa { width: 140px; height: 140px; object-fit: cover; border-radius: 50%; }
+.file-btn { cursor: pointer; white-space: normal; }
+.file-btn:focus-within { outline: 3px solid var(--bar); outline-offset: 2px; }
+.divider { border-top: 1px solid #C9D3D0; padding-top: 16px; }
+.success { position: relative; display: flex; flex-direction: column; gap: 22px; align-items: flex-start; padding: 40px 0; }
+.success > * { position: relative; }
+.success .hero__brush { position: absolute; left: -6%; top: 0; width: 80%; min-width: 430px; height: 360px; }
+.success__title { font-family: var(--font-display); font-weight: 900; font-size: 72px; line-height: 1; letter-spacing: -.04em; max-width: 14ch; }
+
+/* ---------- Aniversários ---------- */
+.grid-birthdays { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 56px; align-items: start; }
+.pick {
+  display: flex; align-items: center; gap: 15px; width: 100%; text-align: left;
+  padding: 14px 18px; min-height: 82px; border-radius: 26px;
+  border: 1.5px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer;
+}
+.pick[aria-pressed="true"] { border-color: var(--ink); background: var(--soft); }
+.msg-title { display: flex; align-items: center; gap: 12px; font-size: 30px; }
+.link-btn { border: 0; background: none; padding: 0; color: var(--link); text-decoration: underline; cursor: pointer; font-size: 15px; }
+.etapas { display: flex; gap: 4px; }
+.etapas li { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; font-size: 14px; font-weight: 600; }
+.etapa { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--white); font-family: var(--font-display); font-weight: 800; font-size: 17px; cursor: pointer; }
+.etapa[aria-pressed="true"] { background: var(--yel); }
+.cal__semana, .cal__dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 16px; }
+.cal__semana span { font-size: 14px; color: var(--mut); font-weight: 600; padding-bottom: 6px; }
+.dia {
+  position: relative; height: 84px; padding: 7px 0 0; text-align: left;
+  border: 0; border-top: 1px solid var(--line); background: none;
+  font-family: var(--font-display); font-weight: 600; font-size: 19px; color: var(--mut);
+}
+.dia--tem { color: var(--ink); cursor: pointer; }
+.dia--tem:hover { background: var(--soft); }
+.dia--hoje { border-top: 3px solid var(--ink); font-weight: 900; color: var(--ink); }
+.dia[disabled] { cursor: default; }
+.dia__marca { position: absolute; left: 0; top: 38px; display: flex; align-items: center; gap: 3px; font-size: 16px; font-weight: 800; }
+
+/* ---------- Flyer ---------- */
+.flyer { align-items: center; }
+.flyer__arte { display: flex; justify-content: center; }
+.flyer__arte canvas { width: 100%; max-width: 520px; height: auto; border-radius: 8px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.fundos { display: flex; gap: 10px; }
+.fundos button { flex: 1; min-height: 92px; border-radius: 24px; border: 1.5px solid var(--input); display: flex; align-items: flex-end; padding: 12px; font-weight: 700; color: var(--ink); cursor: pointer; }
+.fundos button[aria-pressed="true"] { border: 3px solid var(--ink); }
+
+/* ---------- Equipe ---------- */
+.form-inline__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 18px; }
+.bullets { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 5px; }
+
+/* ---------- Ajustes ---------- */
+.bubble { background: var(--white); border: 1px solid var(--line); border-radius: 24px 24px 24px 6px; padding: 16px 18px; font-size: 16px; line-height: 1.5; white-space: pre-line; }
+.chips { display: flex; flex-wrap: wrap; gap: 9px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; border-radius: var(--r-pill); padding: 4px 6px 4px 16px; font-weight: 600; }
+.chip button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: transparent; font-size: 22px; line-height: 1; cursor: pointer; color: var(--ink); }
+.chip button:hover { background: rgba(11, 13, 16, .08); }
+.check--between { justify-content: space-between; align-items: center; min-height: 48px; }
+.input--big { max-width: 200px; font-family: var(--font-display); font-weight: 800; font-size: 24px; }
+.steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 5px; }
+
+/* ---------- Aviso ---------- */
+.passos { display: flex; flex-direction: column; gap: 34px; max-width: 760px; margin-top: -12px; }
+.passo { display: flex; gap: 16px; align-items: flex-start; }
+.passo__n { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: var(--white); display: grid; place-items: center; font-family: var(--font-display); font-weight: 900; font-size: 20px; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1180px) {
+  .hero__num { font-size: 210px; }
+  .grid-birthdays { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .side-sticky { position: static; }
+  .login { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 40px 24px; align-content: center; }
+  .login__logo { max-width: 520px; }
+}
+@media (max-width: 640px) {
+  .hero__num { font-size: 148px; }
+  .hero__label { font-size: 26px; }
+  .person-name { font-size: 60px; }
+  .success__title { font-size: 44px; }
+  .msg-title { font-size: 26px; }
+  .dia { height: 54px; font-size: 16px; }
+  .dia__marca { top: 26px; font-size: 13px; }
+  .dia__marca svg { width: 18px; height: 18px; }
+  .cal__semana, .cal__dias { column-gap: 6px; }
+  .login { padding: 28px 20px; }
+  .login__logo { max-width: 300px; }
+}

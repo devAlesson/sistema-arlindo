@@ -1,0 +1,76 @@
+/* ==========================================================
+   base.css — tokens (cores, fontes, medidas) e reset
+   Tudo que é "decisão de marca" fica aqui em variáveis.
+   Mudou a cor? Muda em um lugar só.
+   ========================================================== */
+:root {
+  /* Cores tiradas da logo do Profº Arlindo */
+  --ink: #0B0D10;          /* preto do nome */
+  --mut: #4F5D66;          /* texto secundário */
+  --line: #DFE6E4;         /* linhas suaves */
+  --soft: #F3F7F6;         /* fundo dos painéis */
+  --yel: #FFEF5C;          /* amarelo da pincelada */
+  --yel-soft: #FFF8C9;
+  --grn: #BDEBD2;          /* verde-água */
+  --sky: #D3F0FB;          /* azul-claro */
+  --cyan: #23C7ED;         /* azul da estrela */
+  --link: #0B5E78;
+  --bar: #1594B4;          /* barras dos gráficos */
+  --input: #8A979D;        /* borda dos campos */
+  --white: #fff;
+
+  --font-display: 'Red Hat Display', 'Avenir Next', system-ui, sans-serif;
+  --font-text: 'Red Hat Text', 'Avenir Next', system-ui, sans-serif;
+
+  --r-sm: 16px;
+  --r-md: 24px;
+  --r-lg: 32px;
+  --r-pill: 999px;
+  --shadow: 0 10px 30px rgba(11, 13, 16, .07);
+  --shadow-strong: 0 12px 34px rgba(11, 13, 16, .15);
+
+  --page-max: 1400px;
+  --pad-x: 56px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+img, svg { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--link); }
+a:hover { color: var(--ink); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul.clean, ol.clean { list-style: none; padding: 0; }
+
+:focus-visible { outline: 3px solid var(--bar); outline-offset: 2px; }
+
+/* Texto só para leitor de tela */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.muted { color: var(--mut); }
+.small { font-size: 15px; }
+.strong { font-weight: 700; }
+[hidden] { display: none !important; }
+
+@media (max-width: 640px) {
+  :root { --pad-x: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

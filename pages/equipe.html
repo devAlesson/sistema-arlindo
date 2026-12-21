@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Equipe · Profº Arlindo</title>
+  <meta name="description" content="Sistema pessoal de contatos e aniversários do Profº Arlindo Calandrini">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../assets/img/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/img/icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Profº Arlindo">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <script type="module" src="../js/pages/equipe.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="app">
+    <div id="topbar"></div>
+    <main class="main" id="conteudo" tabindex="-1">
+      <div class="page-head">
+        <div class="page-title"><h1>Equipe</h1><p>Quem pode cadastrar pessoas</p></div>
+        <button class="btn full-mobile" type="button" id="abrir-novo"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Criar login</button>
+      </div>
+      <form class="panel form-inline" id="form-novo" hidden novalidate>
+        <h2 class="h2">Novo login</h2>
+        <div class="form-inline__fields">
+          <div class="field"><label for="novo-nome">Nome</label><input class="input" id="novo-nome" type="text" autocomplete="off" maxlength="80"></div>
+          <div class="field"><label for="novo-usuario">Usuário</label><input class="input" id="novo-usuario" type="text" autocomplete="off" autocapitalize="none" placeholder="ex.: maria.silva"></div>
+          <div class="field"><label for="novo-senha">Senha provisória</label><input class="input" id="novo-senha" type="password" autocomplete="new-password"><span class="field__hint">A pessoa troca no primeiro acesso.</span></div>
+        </div>
+        <p class="notice notice--strong" id="erro-novo" role="alert" hidden></p>
+        <div><button class="btn" type="submit">Criar login</button></div>
+      </form>
+      <section class="grid-side">
+        <div>
+          <div class="table-box only-desktop">
+            <table class="table">
+              <thead><tr><th scope="col" style="width:34%">Nome</th><th scope="col" style="width:15%">Cadastros</th><th scope="col" style="width:18%">Último acesso</th><th scope="col" style="width:15%">Acesso</th><th scope="col" style="width:18%"><span class="sr-only">Ações</span></th></tr></thead>
+              <tbody id="tabela-corpo"></tbody>
+            </table>
+          </div>
+          <ul class="clean only-mobile" id="cartoes"></ul>
+        </div>
+        <aside class="panel">
+          <div class="stack-sm"><strong>A equipe pode</strong><ul class="bullets"><li>Cadastrar pessoas</li><li>Ver e corrigir só quem ela cadastrou</li></ul></div>
+          <div class="stack-sm"><strong>Só o professor pode</strong><ul class="bullets"><li>Ver todo mundo, o painel e os aniversários</li><li>Excluir e exportar</li><li>Criar e bloquear logins</li></ul></div>
+        </aside>
+      </section>
+    </main>
+    <div id="bottom-nav"></div>
+  </div>
+</body>
+</html>

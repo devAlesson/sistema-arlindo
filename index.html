@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Entrar · Profº Arlindo</title>
+  <meta name="description" content="Sistema pessoal de contatos e aniversários do Profº Arlindo Calandrini">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/img/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/img/icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Profº Arlindo">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/pages.css">
+  <script type="module" src="./js/pages/login.js"></script>
+</head>
+<body>
+  <main class="login">
+    <img class="login__logo" src="assets/img/logo.png" alt="Profº Arlindo Calandrini" width="820" height="378">
+    <form class="login__form" id="form-login" novalidate>
+      <h1 class="login__title">Entrar</h1>
+      <div class="field"><label for="usuario">Usuário</label><input class="input" id="usuario" name="usuario" type="text" autocomplete="username" autocapitalize="none" required placeholder="Seu usuário"></div>
+      <div class="field"><label for="senha">Senha</label><input class="input" id="senha" name="senha" type="password" autocomplete="current-password" required placeholder="Sua senha"></div>
+      <label class="check small"><input type="checkbox" id="mostrar-senha">Mostrar senha</label>
+      <p class="notice notice--strong" id="erro-login" role="alert" hidden></p>
+      <button class="btn btn--lg btn--block" type="submit">Entrar</button>
+      <p class="muted small">O acesso é só para quem o professor liberar.</p>
+      <div class="demo-box">
+        <strong>Protótipo com dados fictícios</strong>
+        <span class="small">Usuários: professor, marlene ou joao. Senha: 1234.</span>
+        <div class="row"><button class="btn btn--line btn--sm" type="button" data-demo="professor">Entrar como professor</button><button class="btn btn--line btn--sm" type="button" data-demo="marlene">Entrar como equipe</button></div>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
