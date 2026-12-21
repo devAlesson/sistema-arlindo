@@ -35,7 +35,7 @@ Tudo usa caminhos relativos, então funciona dentro da subpasta do repositório.
 O endereço do Pages é público, mas a página tem `noindex` (não aparece no Google)
 e os dados são de mentira.
 
-## Estrutura
+## Estrutura .
 
 ```
 sistema-arlindo/
