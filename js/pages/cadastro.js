@@ -20,7 +20,6 @@ const form = $('#form-cadastro');
 const idEdicao = param('id');
 let editando = null;
 let moradia = 'cidade';
-let foto = null;
 const cfg = await Config.obter();
 
 // ---------- Preparação dos campos ----------
@@ -66,38 +65,6 @@ $('#whatsapp').addEventListener('input', () => {
   }
 });
 
-// ---------- Foto: reduz para 360px antes de guardar ----------
-$('#foto').addEventListener('change', async (e) => {
-  const arquivo = e.target.files[0];
-  if (!arquivo) return;
-  if (!arquivo.type.startsWith('image/')) return toast('Escolha uma imagem.');
-  foto = await reduzirImagem(arquivo, 360);
-  mostrarFoto();
-});
-$('#tirar-foto').addEventListener('click', () => { foto = null; $('#foto').value = ''; mostrarFoto(); });
-
-function mostrarFoto() {
-  $('#foto-previa').hidden = !foto;
-  $('#tirar-foto').hidden = !foto;
-  if (foto) $('#foto-previa').src = foto;
-  $('#foto-texto').textContent = foto ? 'Trocar foto' : 'Tirar ou escolher foto';
-}
-
-function reduzirImagem(arquivo, lado) {
-  return new Promise((ok, erro) => {
-    const img = new Image();
-    img.onload = () => {
-      const escala = Math.min(1, lado / Math.max(img.width, img.height));
-      const cv = Object.assign(document.createElement('canvas'), { width: Math.round(img.width * escala), height: Math.round(img.height * escala) });
-      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-      URL.revokeObjectURL(img.src);
-      ok(cv.toDataURL('image/jpeg', 0.82));
-    };
-    img.onerror = erro;
-    img.src = URL.createObjectURL(arquivo);
-  });
-}
-
 // ---------- Modo edição ----------
 if (idEdicao) {
   editando = await Contatos.obter(idEdicao);
@@ -114,8 +81,6 @@ if (idEdicao) {
     $('#secao').value = editando.secao;
     escolherMoradia(editando.moradia);
     preencherLocalidades(editando.localidade);
-    foto = editando.foto;
-    mostrarFoto();
     $('#bloco-autorizacao').hidden = true;
     $('#autorizou-info').hidden = false;
     $('#autorizou-info').textContent = `Autorizou o cadastro em ${ddmmaaaa(editando.autorizadoEm.slice(0, 10))}.`;
@@ -186,7 +151,7 @@ form.addEventListener('submit', async (e) => {
       id: editando?.id,
       nome: $('#nome').value, apelido: $('#apelido').value, whatsapp: $('#whatsapp').value,
       nascimento: $('#nascimento').value, moradia, localidade,
-      secao: $('#secao').value, foto,
+      secao: $('#secao').value,
     });
     if (editando) {
       toast('Alterações salvas.');
@@ -208,8 +173,6 @@ form.addEventListener('submit', async (e) => {
 
 $('#outra').addEventListener('click', () => {
   form.reset();
-  foto = null;
-  mostrarFoto();
   escolherMoradia('cidade');
   $('#aviso-repetido').hidden = true;
   $('#formulario').hidden = false;

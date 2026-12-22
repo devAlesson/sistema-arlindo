@@ -84,7 +84,6 @@ export function gerarContatos(ref) {
       moradia: naCidade ? 'cidade' : 'interior',
       localidade: naCidade ? '' : sorteia(LOCALIDADES),
       secao: r() < 0.1 ? '' : sorteia(SECOES),
-      foto: null,
       autorizou: true,
       autorizadoEm: criado.toISOString(),
       cadastradoPor: quem[i],

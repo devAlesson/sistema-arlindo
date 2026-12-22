@@ -37,10 +37,7 @@ if (!c) {
       <img class="hero__brush" src="../assets/img/pincelada.png" alt="" aria-hidden="true">
       <div class="hero__left stack">
         <p class="row strong">${faltam === 0 ? estrela(30) : ''}${quando}</p>
-        <div class="row" style="gap:20px;align-items:center">
-          ${c.foto ? avatar(c, 'xl') : ''}
-          <h1 class="person-name">${partes[0]}<br>${partes.slice(1).join(' ')}</h1>
-        </div>
+        <h1 class="person-name">${partes[0]}<br>${partes.slice(1).join(' ')}</h1>
       </div>
       <div class="hero__right stack-sm">
         <a class="btn btn--lg" href="${linkWhatsApp(c.whatsapp, montarMensagem(cfg.mensagemPadrao, c))}" target="_blank" rel="noopener" id="zap">${icon('chat')}${faltam === 0 ? 'Dar parabéns no WhatsApp' : 'Mandar mensagem'}</a>

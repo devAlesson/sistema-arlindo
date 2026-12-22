@@ -26,21 +26,25 @@
   <div class="app">
     <div id="topbar"></div>
     <main class="main" id="conteudo" tabindex="-1">
-      <div class="page-title"><h1>Flyer de aniversário</h1><p>O nome entra sozinho. É só colocar a foto.</p></div>
+      <div class="page-title"><h1>Flyer de aniversário</h1><p>É só colocar a foto que a pessoa mandou. O nome entra sozinho.</p></div>
       <section class="grid-half flyer" style="margin-top:-12px">
-        <div class="flyer__arte"><canvas id="arte" role="img" aria-label="Prévia do flyer de aniversário"></canvas></div>
-        <div class="stack" style="gap:28px">
+        <div class="flyer__arte"><canvas id="arte" role="img" aria-label="Prévia do flyer. Arraste a foto para ajustar."></canvas></div>
+        <div class="stack" style="gap:26px">
           <div class="field"><label for="quem">De quem é o aniversário?</label><div class="select-wrap"><select class="select" id="quem"></select><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></div></div>
-          <div class="field"><span class="field__label">Fundo</span>
-            <div class="fundos">
-              <button type="button" data-fundo="claro" aria-pressed="true" style="background:#fff">Claro</button>
-              <button type="button" data-fundo="sol" aria-pressed="false" style="background:var(--yel)">Sol</button>
-              <button type="button" data-fundo="ceu" aria-pressed="false" style="background:var(--sky)">Céu</button>
-            </div>
+          <div class="field"><label for="nome-flyer">Nome no flyer</label><input class="input" id="nome-flyer" type="text" maxlength="24" autocomplete="off"><span class="field__hint">Pode trocar pelo apelido.</span></div>
+          <label class="btn btn--lg file-btn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="foto-texto">Colocar a foto da pessoa</span><input type="file" id="foto" accept="image/*" class="sr-only"></label>
+          <div class="panel" id="ajuste" hidden style="padding:20px;gap:14px">
+            <strong>Ajustar a foto</strong>
+            <p class="small" style="margin-top:-8px">Arraste a foto na arte para enquadrar o rosto. No celular, use dois dedos para aproximar.</p>
+            <div class="field"><label for="zoom">Zoom</label><input id="zoom" type="range" min="100" max="400" step="1" value="100" class="range"></div>
+            <div><button class="btn btn--line btn--sm" type="button" id="centralizar">Centralizar</button></div>
+            <p class="notice" id="aviso-foto" hidden>A foto é pequena e pode ficar um pouco borrada. Se der, peça outra foto à pessoa.</p>
           </div>
-          <label class="btn btn--line btn--lg file-btn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Colocar a foto da pessoa<input type="file" id="foto" accept="image/*" class="sr-only"></label>
-          <div class="row stack-mobile"><button class="btn btn--lg" type="button" id="baixar" style="flex:1"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Baixar imagem</button><button class="btn btn--line btn--lg" type="button" id="compartilhar" style="flex:1">Compartilhar</button></div>
-          <p class="muted small">A foto fica só neste aparelho. Nada é enviado para a internet.</p>
+          <div class="field"><span class="field__label">Formato</span>
+            <div class="seg"><button type="button" data-formato="status" aria-pressed="true">Status</button><button type="button" data-formato="original" aria-pressed="false">Arte original</button></div>
+          </div>
+          <div class="row stack-mobile"><button class="btn btn--lg" type="button" id="compartilhar" style="flex:1" disabled>Compartilhar</button><button class="btn btn--line btn--lg" type="button" id="baixar" style="flex:1" disabled><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Salvar imagem</button></div>
+          <p class="muted small">A foto fica só neste aparelho. Ela não vai para a internet e não é guardada no sistema.</p>
         </div>
       </section>
     </main>

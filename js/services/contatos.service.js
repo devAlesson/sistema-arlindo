@@ -68,7 +68,6 @@ export async function salvar(dados) {
     moradia: dados.moradia,
     localidade: dados.moradia === 'interior' ? dados.localidade : '',
     secao: (dados.secao || '').trim(),
-    foto: dados.foto ?? null,
   };
   if (dados.id) {
     const i = lista.findIndex((c) => c.id === dados.id);

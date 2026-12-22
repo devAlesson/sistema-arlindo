@@ -27,7 +27,6 @@
 .hero--person { align-items: center; }
 .hero--person .hero__brush { top: -30px; height: 290px; width: 80%; }
 .person-name { font-family: var(--font-display); font-weight: 900; font-size: 104px; line-height: .92; letter-spacing: -.05em; }
-.avatar--xl { width: 120px; height: 120px; font-size: 36px; }
 .back { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; margin-bottom: -28px; }
 .keep-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px; }
 .sent { display: inline-flex; align-items: center; gap: 5px; margin-top: 3px; font-weight: 700; font-size: 15px; }
@@ -52,7 +51,6 @@ fieldset.panel { border: 0; margin: 0; min-width: 0; }
 fieldset.panel > legend { float: left; width: 100%; padding: 0; margin-bottom: 20px; }
 fieldset.panel > legend + * { clear: both; }
 .side-sticky { position: sticky; top: 20px; }
-.foto-previa { width: 140px; height: 140px; object-fit: cover; border-radius: 50%; }
 .file-btn { cursor: pointer; white-space: normal; }
 .file-btn:focus-within { outline: 3px solid var(--bar); outline-offset: 2px; }
 .divider { border-top: 1px solid #C9D3D0; padding-top: 16px; }
@@ -93,9 +91,9 @@ fieldset.panel > legend + * { clear: both; }
 .flyer { align-items: center; }
 .flyer__arte { display: flex; justify-content: center; }
 .flyer__arte canvas { width: 100%; max-width: 520px; height: auto; border-radius: 8px; border: 1px solid var(--line); box-shadow: var(--shadow); }
-.fundos { display: flex; gap: 10px; }
-.fundos button { flex: 1; min-height: 92px; border-radius: 24px; border: 1.5px solid var(--input); display: flex; align-items: flex-end; padding: 12px; font-weight: 700; color: var(--ink); cursor: pointer; }
-.fundos button[aria-pressed="true"] { border: 3px solid var(--ink); }
+.flyer__arte canvas { max-height: 82vh; width: auto; max-width: 100%; touch-action: none; cursor: grab; }
+.flyer__arte canvas:active { cursor: grabbing; }
+.range { width: 100%; height: 44px; accent-color: var(--ink); }
 
 /* ---------- Equipe ---------- */
 .form-inline__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 18px; }

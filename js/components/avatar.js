@@ -1,4 +1,4 @@
-/** avatar.js — foto da pessoa ou as iniciais num círculo colorido. */
+/** avatar.js — as iniciais da pessoa num círculo colorido. */
 import { html } from '../utils/dom.js';
 
 export function iniciais(nome) {
@@ -15,6 +15,5 @@ function tom(id) {
 
 export function avatar(pessoa, tamanho = '') {
   const cls = `avatar ${tamanho ? 'avatar--' + tamanho : ''} tint-${tom(pessoa.id ?? pessoa.nome)}`;
-  if (pessoa.foto) return html`<span class="${cls}" aria-hidden="true"><img src="${pessoa.foto}" alt=""></span>`;
   return html`<span class="${cls}" aria-hidden="true">${iniciais(pessoa.nome)}</span>`;
 }
