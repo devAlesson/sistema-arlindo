@@ -67,7 +67,6 @@ export async function salvar(dados) {
     nascimento: dados.nascimento,
     moradia: dados.moradia,
     localidade: dados.moradia === 'interior' ? dados.localidade : '',
-    zona: (dados.zona || '').trim(),
     secao: (dados.secao || '').trim(),
     foto: dados.foto ?? null,
   };

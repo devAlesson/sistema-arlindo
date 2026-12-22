@@ -79,14 +79,15 @@ fieldset.panel > legend + * { clear: both; }
 .cal__semana span { font-size: 14px; color: var(--mut); font-weight: 600; padding-bottom: 6px; }
 .dia {
   position: relative; height: 84px; padding: 7px 0 0; text-align: left;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start;
   border: 0; border-top: 1px solid var(--line); background: none;
   font-family: var(--font-display); font-weight: 600; font-size: 19px; color: var(--mut);
 }
 .dia--tem { color: var(--ink); cursor: pointer; }
 .dia--tem:hover { background: var(--soft); }
-.dia--hoje { border-top: 3px solid var(--ink); font-weight: 900; color: var(--ink); }
+.dia--hoje > span:first-child { display: inline-grid; place-items: center; width: 34px; height: 34px; margin: -5px 0 0 -6px; border-radius: 50%; background: var(--ink); color: var(--white); font-weight: 900; }
 .dia[disabled] { cursor: default; }
-.dia__marca { position: absolute; left: 0; top: 38px; display: flex; align-items: center; gap: 3px; font-size: 16px; font-weight: 800; }
+.dia__marca { position: absolute; left: 0; top: 44px; display: flex; align-items: center; gap: 3px; font-size: 16px; font-weight: 800; }
 
 /* ---------- Flyer ---------- */
 .flyer { align-items: center; }
@@ -129,8 +130,9 @@ fieldset.panel > legend + * { clear: both; }
   .person-name { font-size: 60px; }
   .success__title { font-size: 44px; }
   .msg-title { font-size: 26px; }
-  .dia { height: 54px; font-size: 16px; }
-  .dia__marca { top: 26px; font-size: 13px; }
+  .dia { height: 64px; font-size: 16px; }
+  .dia--hoje > span:first-child { width: 30px; height: 30px; margin: -4px 0 0 -5px; }
+  .dia__marca { top: 40px; font-size: 13px; }
   .dia__marca svg { width: 18px; height: 18px; }
   .cal__semana, .cal__dias { column-gap: 6px; }
   .login { padding: 28px 20px; }

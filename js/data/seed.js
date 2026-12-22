@@ -83,7 +83,6 @@ export function gerarContatos(ref) {
       nascimento: paraISO(nasc),
       moradia: naCidade ? 'cidade' : 'interior',
       localidade: naCidade ? '' : sorteia(LOCALIDADES),
-      zona: r() < 0.85 ? '01' : '02',
       secao: r() < 0.1 ? '' : sorteia(SECOES),
       foto: null,
       autorizou: true,

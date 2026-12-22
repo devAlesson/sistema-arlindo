@@ -29,7 +29,6 @@ if (!admin) {
 }
 
 const onde = (c) => (c.moradia === 'cidade' ? 'Cidade' : c.localidade);
-const zonaSecao = (c) => [c.zona, c.secao].filter(Boolean).join(' / ') || '—';
 
 function desenhar() {
   const pagina = lista.slice(0, mostrando);
@@ -41,7 +40,7 @@ function desenhar() {
       <td>${formatar(c.whatsapp)}</td>
       <td>${ddmm(c.nascimento)}</td>
       <td>${onde(c)}</td>
-      <td>${zonaSecao(c)}</td>
+      <td>${c.secao || '—'}</td>
       ${admin ? html`<td>${nomes[c.cadastradoPor] ?? '—'}</td>` : ''}
     </tr>`));
 
@@ -80,7 +79,6 @@ $('#exportar').addEventListener('click', () => {
     { titulo: 'WhatsApp', valor: (c) => formatar(c.whatsapp) },
     { titulo: 'Nascimento', valor: (c) => ddmmaaaa(c.nascimento) },
     { titulo: 'Onde mora', valor: onde },
-    { titulo: 'Zona', valor: (c) => c.zona },
     { titulo: 'Seção', valor: (c) => c.secao },
     { titulo: 'Cadastrado por', valor: (c) => nomes[c.cadastradoPor] ?? '' },
   ], lista);

@@ -53,7 +53,7 @@ if (!c) {
         <dl class="dados">
           ${dado('Apelido', c.apelido)}${dado('WhatsApp', formatar(c.whatsapp))}
           ${dado('Nascimento', ddmmaaaa(c.nascimento))}${dado('Onde mora', c.moradia === 'cidade' ? 'Cidade' : `Interior, ${c.localidade}`)}
-          ${dado('Zona', c.zona)}${dado('Seção', c.secao)}
+          ${dado('Seção', c.secao)}
           ${dado('Cadastrado por', nomes[c.cadastradoPor])}${dado('Data do cadastro', ddmmaaaa(c.criadoEm.slice(0, 10)))}
         </dl>
       </div>

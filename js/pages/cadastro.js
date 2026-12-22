@@ -51,8 +51,8 @@ $('#localidade').addEventListener('change', (e) => {
   if (e.target.value === '__nova') $('#nova-localidade').focus();
 });
 
-// Só números em zona e seção
-['#zona', '#secao'].forEach((s) => $(s).addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); }));
+// Seção: só números (a zona é sempre a 10, ver config.js)
+$('#secao').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); });
 
 // Aviso de WhatsApp repetido enquanto digita
 $('#whatsapp').addEventListener('input', () => {
@@ -111,7 +111,6 @@ if (idEdicao) {
     $('#apelido').value = editando.apelido;
     $('#whatsapp').value = formatar(editando.whatsapp);
     $('#nascimento').value = editando.nascimento;
-    $('#zona').value = editando.zona;
     $('#secao').value = editando.secao;
     escolherMoradia(editando.moradia);
     preencherLocalidades(editando.localidade);
@@ -187,7 +186,7 @@ form.addEventListener('submit', async (e) => {
       id: editando?.id,
       nome: $('#nome').value, apelido: $('#apelido').value, whatsapp: $('#whatsapp').value,
       nascimento: $('#nascimento').value, moradia, localidade,
-      zona: $('#zona').value, secao: $('#secao').value, foto,
+      secao: $('#secao').value, foto,
     });
     if (editando) {
       toast('Alterações salvas.');
